@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for our college event and choose your workshop.">
+  <title>College Event Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <p class="eyebrow">COLLEGE COMMUNITY</p>
+      <h1>Event Registration</h1>
+      <p>Join us for a day of learning, creativity and innovation.</p>
+      <p class="required-note">Fields marked with * are required.</p>
+    </header>
+
+    <section class="form-card" id="registration-section">
+      <form id="registrationForm" novalidate>
+
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name"
+            autocomplete="name" required
+            aria-describedby="nameError">
+          <span class="error" id="nameError"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email"
+            autocomplete="email" required
+            aria-describedby="emailError">
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone"
+            autocomplete="tel" inputmode="numeric"
+            maxlength="10" required
+            aria-describedby="phoneError">
+          <span class="hint">Enter exactly 10 digits.</span>
+          <span class="error" id="phoneError"></span>
+        </div>
+
+        <div class="field">
+          <label for="year">Year of Study *</label>
+          <select id="year" name="year" required
+            aria-describedby="yearError">
+            <option value="">Select your year</option>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Fourth Year">Fourth Year</option>
+            <option value="Postgraduate">Postgraduate</option>
+          </select>
+          <span class="error" id="yearError"></span>
+        </div>
+
+        <fieldset class="field">
+          <legend>Choose Your Workshop *</legend>
+          <div class="radio-option">
+            <input type="radio" id="coding" name="workshop"
+              value="Web Development" required
+              aria-describedby="workshopError">
+            <label for="coding">Web Development</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="design" name="workshop"
+              value="UI/UX Design">
+            <label for="design">UI/UX Design</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="ai" name="workshop"
+              value="Artificial Intelligence">
+            <label for="ai">Artificial Intelligence</label>
+          </div>
+          <span class="error" id="workshopError"></span>
+        </fieldset>
+
+        <div class="field">
+          <div class="checkbox-option">
+            <input type="checkbox" id="terms" name="terms"
+              required aria-describedby="termsError">
+            <label for="terms">
+              I agree to the event terms and conditions. *
+            </label>
+          </div>
+          <span class="error" id="termsError"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Register Now →
+        </button>
+
+        <p class="form-status" id="formStatus"
+          role="alert" aria-live="assertive"></p>
+      </form>
+    </section>
+
+    <section id="successSection" class="success-card"
+      aria-labelledby="successHeading" hidden>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="successHeading" tabindex="-1">
+        Registration Successful!
+      </h2>
+      <p>Your event registration has been completed.</p>
+
+      <h3>Registration Summary</h3>
+      <dl id="summary"></dl>
+
+      <button type="button" id="registerAgain"
+        class="submit-btn">
+        Register Another Student
+      </button>
+    </section>
+
+    <footer>
+      <p>© 2026 College Event Registration</p>
+    </footer>
+  </main>
+</body>
+</html>
